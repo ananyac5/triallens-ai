@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# TrialLens AI generated datasets
+data/
+
+# Python virtual environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary VS Code files
+tempCodeRunnerFile.py
+
+# Environment variables and credentials
+.env
+.env.*
+
+# macOS system files
+.DS_Store

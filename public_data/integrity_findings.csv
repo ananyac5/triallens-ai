@@ -1,0 +1,54 @@
+finding_id,nct_id,rule_id,category,field,severity,description
+54,NCT07536815,R004,Completeness,enrollment,Review,Enrollment information is missing.
+55,NCT00147108,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+56,NCT01569321,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+57,NCT01239251,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+58,NCT00898573,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+59,NCT00282529,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+60,NCT00012129,R004,Completeness,enrollment,Review,Enrollment information is missing.
+61,NCT02659631,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+62,NCT00186524,R004,Completeness,enrollment,Review,Enrollment information is missing.
+63,NCT00779285,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+64,NCT02817607,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+65,NCT00034125,R004,Completeness,enrollment,Review,Enrollment information is missing.
+66,NCT00068614,R004,Completeness,enrollment,Review,Enrollment information is missing.
+67,NCT01233947,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+68,NCT00020410,R004,Completeness,enrollment,Review,Enrollment information is missing.
+69,NCT00114270,R004,Completeness,enrollment,Review,Enrollment information is missing.
+70,NCT01217489,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+71,NCT00000171,R004,Completeness,enrollment,Review,Enrollment information is missing.
+72,NCT00004845,R004,Completeness,enrollment,Review,Enrollment information is missing.
+73,NCT01553929,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+74,NCT01822951,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+75,NCT00375557,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+76,NCT02406027,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+77,NCT00009191,R004,Completeness,enrollment,Review,Enrollment information is missing.
+78,NCT00001178,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+79,NCT00018278,R004,Completeness,enrollment,Review,Enrollment information is missing.
+80,NCT02248116,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+81,NCT00626613,R004,Completeness,enrollment,Review,Enrollment information is missing.
+82,NCT01382849,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+83,NCT00824967,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+84,NCT01028209,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+85,NCT00281749,R004,Completeness,enrollment,Review,Enrollment information is missing.
+86,NCT00299988,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+87,NCT01435551,R004,Completeness,enrollment,Review,Enrollment information is missing.
+88,NCT00739037,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+89,NCT00041678,R004,Completeness,enrollment,Review,Enrollment information is missing.
+90,NCT02472717,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+91,NCT01244646,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+92,NCT01826370,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+93,NCT01305551,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+94,NCT00463502,R004,Completeness,enrollment,Review,Enrollment information is missing.
+95,NCT00065312,R004,Completeness,enrollment,Review,Enrollment information is missing.
+96,NCT00128089,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+97,NCT01517321,R004,Completeness,enrollment,Review,Enrollment information is missing.
+98,NCT00063674,R004,Completeness,enrollment,Review,Enrollment information is missing.
+99,NCT00225342,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+100,NCT01455883,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+101,NCT00021918,R004,Completeness,enrollment,Review,Enrollment information is missing.
+102,NCT00362011,R004,Completeness,enrollment,Review,Enrollment information is missing.
+103,NCT00031200,R004,Completeness,enrollment,Review,Enrollment information is missing.
+104,NCT00021944,R004,Completeness,enrollment,Review,Enrollment information is missing.
+105,NCT00998686,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
+106,NCT01251497,R004,Completeness,enrollment,Review,Enrollment information is missing.

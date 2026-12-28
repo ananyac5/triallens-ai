@@ -951,3 +951,17 @@ st.caption(
     "TrialLens AI · Clinical Trial Data Intelligence · "
     "Developed by Sai Ananya Chintalapati"
 )
+
+
+st.sidebar.divider()
+st.sidebar.caption("BUSINESS INTELLIGENCE")
+
+st.sidebar.link_button(
+    "Explore Tableau Dashboard",
+    "https://public.tableau.com/app/profile/sai.ananya.chintalapati/viz/TrialLensAI-GlobalClinicalTrialIntelligence/TrialLensAIGlobalClinicalTrialIntelligence"
+)
+
+st.sidebar.caption(
+    "Interactive geographic analytics and country rankings."
+)
+

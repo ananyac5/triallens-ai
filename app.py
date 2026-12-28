@@ -173,6 +173,7 @@ page = st.sidebar.radio(
         "Data Integrity",
         "Geographic Intelligence",
         "Enrollment Analytics",
+        "Eligibility Intelligence",
         "Research Evaluation"
     ]
 )
@@ -738,6 +739,145 @@ elif page == "Enrollment Analytics":
         "separately. Enrollment counts are trial-level "
         "reports, not verified unique patient counts."
     )
+
+
+
+# PAGE 7: NLP Eligibility Intelligence
+
+elif page == "Eligibility Intelligence":
+
+    hero(
+        "Eligibility Intelligence",
+        "Natural language processing for explainable "
+        "clinical trial age discrepancy detection."
+    )
+
+    nlp_path = Path("public_data/nlp_findings.csv")
+
+    if not nlp_path.exists():
+        st.info("NLP analysis results are not available yet.")
+    else:
+        nlp = pd.read_csv(nlp_path)
+
+        a, b, c, d = st.columns(4)
+
+        a.metric("Trials Analyzed", f"{total_trials:,}")
+        b.metric("Potential Discrepancies", len(nlp))
+        c.metric("Unique Trials Flagged", nlp["nct_id"].nunique())
+        d.metric(
+            "NLP Flag Rate",
+            f"{nlp['nct_id'].nunique() / total_trials * 100:.2f}%"
+        )
+
+        st.subheader("NLP Analysis Architecture")
+
+        st.markdown("""
+        1. Extract written inclusion criteria.
+        2. Identify explicit age-related language.
+        3. Extract candidate numerical age boundaries.
+        4. Compare against structured registry fields.
+        5. Flag potential discrepancies for manual review.
+        """)
+
+        left, right = st.columns(2)
+
+        with left:
+            bounds = (
+                nlp["age_bound"]
+                .value_counts()
+                .rename_axis("Age Bound")
+                .reset_index(name="Findings")
+            )
+
+            fig = px.bar(
+                bounds,
+                x="Age Bound",
+                y="Findings",
+                title="Discrepancies by Age Bound",
+                color_discrete_sequence=["#0891B2"]
+            )
+
+            display_chart(fig)
+
+        with right:
+            fig = px.scatter(
+                nlp,
+                x="structured_age",
+                y="extracted_age",
+                color="age_bound",
+                hover_name="nct_id",
+                title="Structured vs. Extracted Age",
+                labels={
+                    "structured_age": "Registry Age (Years)",
+                    "extracted_age": "Text Age (Years)"
+                },
+                color_discrete_sequence=PALETTE
+            )
+
+            fig.add_shape(
+                type="line",
+                x0=0, y0=0,
+                x1=120, y1=120,
+                line=dict(
+                    color="#94A3B8",
+                    dash="dash"
+                )
+            )
+
+            display_chart(fig)
+
+        st.subheader("Potential Eligibility Discrepancies")
+
+        selected_bound = st.multiselect(
+            "Filter by age boundary",
+            ["minimum", "maximum"]
+        )
+
+        filtered = nlp.copy()
+
+        if selected_bound:
+            filtered = filtered[
+                filtered["age_bound"].isin(selected_bound)
+            ]
+
+        st.dataframe(
+            filtered,
+            hide_index=True,
+            use_container_width=True
+        )
+
+        st.download_button(
+            "Download NLP findings",
+            filtered.to_csv(index=False),
+            file_name="triallens_nlp_findings.csv",
+            mime="text/csv"
+        )
+
+        if not filtered.empty:
+            selected = st.selectbox(
+                "Inspect flagged trial",
+                filtered["nct_id"].unique()
+            )
+
+            st.link_button(
+                "Review Original Registry Record",
+                f"https://clinicaltrials.gov/study/{selected}"
+            )
+
+        st.subheader("Model Limitations")
+
+        st.warning(
+            "This module uses rule-based NLP, not a trained "
+            "machine learning model or large language model. "
+            "Age differences may reflect subgroup-specific "
+            "requirements or legitimate eligibility restrictions. "
+            "All findings require contextual review."
+        )
+
+        st.caption(
+            "Raw eligibility text is excluded from "
+            "the public dataset for privacy protection."
+        )
 
 
 # PAGE 6: Research Evaluation

@@ -1,7 +1,9 @@
+
 import pandas as pd
 import re
 from datetime import date
 import calendar
+
 
 def age_to_days(age):
     if pd.isna(age):
@@ -29,6 +31,7 @@ def age_to_days(age):
     }
 
     return value * conversion_factors[unit]
+
 
 def parse_date_range(value):
     if pd.isna(value):
@@ -62,6 +65,7 @@ def parse_date_range(value):
         return None
 
     return None
+
 
 def validate_trials(df):
     issues = []
@@ -116,15 +120,32 @@ def validate_trials(df):
                 "description": "Enrollment information is missing."
             })
 
-        # R005: Missing eligibility criteria
-        if pd.isna(row["eligibility_criteria"]) or not str(row["eligibility_criteria"]).strip():
+        # R005: Missing or placeholder eligibility criteria
+        eligibility = row["eligibility_criteria"]
+
+        eligibility_text = (
+            "" if pd.isna(eligibility)
+            else str(eligibility).strip().casefold().rstrip(".").strip()
+        )
+
+        eligibility_placeholders = {
+            "",
+            "no eligibility criteria",
+            "not provided",
+            "not available",
+            "not reported",
+            "n/a",
+            "none"
+        }
+
+        if eligibility_text in eligibility_placeholders:
             issues.append({
                 "nct_id": trial_id,
                 "rule_id": "R005",
                 "category": "Completeness",
                 "field": "eligibility_criteria",
                 "severity": "Review",
-                "description": "Eligibility criteria are missing or empty."
+                "description": "Eligibility criteria are missing, empty, or contain placeholder text."
             })
 
         # R006: Inconsistent minimum and maximum ages

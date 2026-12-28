@@ -1,0 +1,44 @@
+{
+    "evaluation_type": "Post-evaluation refinement",
+    "snapshot": "20261226T162224706030Z",
+    "formal_records": 95,
+    "total_assessments": 855,
+    "assessable_labels": 439,
+    "rule_coverage": 0.5134502923976608,
+    "baseline_metrics": {
+        "evaluated": 439,
+        "true_positives": 51.0,
+        "true_negatives": 386.0,
+        "false_positives": 0.0,
+        "false_negatives": 2.0,
+        "accuracy": 0.9954441913439636,
+        "precision": 1.0,
+        "recall": 0.9622641509433962,
+        "f1_score": 0.9807692307692307,
+        "specificity": 1.0
+    },
+    "refined_metrics": {
+        "evaluated": 439,
+        "true_positives": 53.0,
+        "true_negatives": 386.0,
+        "false_positives": 0.0,
+        "false_negatives": 0.0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0
+    },
+    "remaining_disagreements": 0,
+    "excluded_predicted_flags": 0,
+    "improvement": "R005 enhanced with normalized exact-match placeholder detection.",
+    "limitations": [
+        "Same evaluation sample reused after refinement",
+        "Not independent validation",
+        "AI-assisted reference annotations",
+        "No independent expert validation",
+        "Flag-enriched sample",
+        "Uncertain and non-applicable assessments excluded",
+        "No population-wide performance guarantee"
+    ]
+}

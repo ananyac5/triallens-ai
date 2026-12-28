@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310">
+<g font-family="Arial, Helvetica, sans-serif">
+
+        <rect x="0" y="0" width="390" height="145"
+              rx="12" fill="#F0F7FA" stroke="#D4E5EC"/>
+        <rect x="22" y="22" width="30" height="4"
+              rx="2" fill="#087E99"/>
+        <text x="22" y="67" font-size="38"
+              font-weight="bold" fill="#087E99">2,998</text>
+        <text x="22" y="98" font-size="19"
+              font-weight="bold" fill="#102A43">Clinical Trials</text>
+        <text x="22" y="122" font-size="14"
+              fill="#526D82">Registry records</text>
+
+
+        <rect x="405" y="0" width="390" height="145"
+              rx="12" fill="#F0F7FA" stroke="#D4E5EC"/>
+        <rect x="427" y="22" width="30" height="4"
+              rx="2" fill="#087E99"/>
+        <text x="427" y="67" font-size="38"
+              font-weight="bold" fill="#087E99">33,109</text>
+        <text x="427" y="98" font-size="19"
+              font-weight="bold" fill="#102A43">Study Locations</text>
+        <text x="427" y="122" font-size="14"
+              fill="#526D82">Geographic coverage</text>
+
+
+        <rect x="810" y="0" width="390" height="145"
+              rx="12" fill="#F0F7FA" stroke="#D4E5EC"/>
+        <rect x="832" y="22" width="30" height="4"
+              rx="2" fill="#087E99"/>
+        <text x="832" y="67" font-size="38"
+              font-weight="bold" fill="#087E99">5,517</text>
+        <text x="832" y="98" font-size="19"
+              font-weight="bold" fill="#102A43">Interventions</text>
+        <text x="832" y="122" font-size="14"
+              fill="#526D82">Research interventions</text>
+
+
+        <rect x="0" y="160" width="390" height="145"
+              rx="12" fill="#F0F7FA" stroke="#D4E5EC"/>
+        <rect x="22" y="182" width="30" height="4"
+              rx="2" fill="#087E99"/>
+        <text x="22" y="227" font-size="38"
+              font-weight="bold" fill="#087E99">55</text>
+        <text x="22" y="258" font-size="19"
+              font-weight="bold" fill="#102A43">Integrity Findings</text>
+        <text x="22" y="282" font-size="14"
+              fill="#526D82">Across 53 unique trials</text>
+
+
+        <rect x="405" y="160" width="390" height="145"
+              rx="12" fill="#F0F7FA" stroke="#D4E5EC"/>
+        <rect x="427" y="182" width="30" height="4"
+              rx="2" fill="#087E99"/>
+        <text x="427" y="227" font-size="38"
+              font-weight="bold" fill="#087E99">98.08%</text>
+        <text x="427" y="258" font-size="19"
+              font-weight="bold" fill="#102A43">Baseline F1-Score</text>
+        <text x="427" y="282" font-size="14"
+              fill="#526D82">439 assessable labels</text>
+
+
+        <rect x="810" y="160" width="390" height="145"
+              rx="12" fill="#F0F7FA" stroke="#D4E5EC"/>
+        <rect x="832" y="182" width="30" height="4"
+              rx="2" fill="#087E99"/>
+        <text x="832" y="227" font-size="38"
+              font-weight="bold" fill="#087E99">28/28</text>
+        <text x="832" y="258" font-size="19"
+              font-weight="bold" fill="#102A43">Automated Tests</text>
+        <text x="832" y="282" font-size="14"
+              fill="#526D82">Passing test suite</text>
+
+</g></svg>

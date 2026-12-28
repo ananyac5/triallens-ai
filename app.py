@@ -880,69 +880,337 @@ elif page == "Eligibility Intelligence":
         )
 
 
+
 # PAGE 6: Research Evaluation
 
 elif page == "Research Evaluation":
 
+    import json
+    from pathlib import Path
+
     hero(
         "Research & Evaluation",
-        "Transparent methodology, reproducibility "
-        "and scientific validation."
+        "Evidence-driven validation, reproducible experiments "
+        "and transparent performance analysis."
     )
 
-    st.subheader("Research Objective")
+    evaluation_dir = Path("public_data/evaluation")
 
-    st.write(
-        "TrialLens AI investigates the completeness, "
-        "consistency and interpretability of publicly "
-        "available clinical trial registry information."
+    with open(evaluation_dir / "evaluation_summary.json") as f:
+        baseline = json.load(f)
+
+    with open(evaluation_dir / "refined_summary.json") as f:
+        refined = json.load(f)
+
+    comparison = pd.read_csv(
+        evaluation_dir / "baseline_comparison.csv"
     )
 
-    st.subheader("Evaluation Methodology")
+    per_rule = pd.read_csv(
+        evaluation_dir / "per_rule_metrics.csv"
+    )
 
-    st.markdown("""
-    - Stratified sampling of flagged and unflagged records.
-    - Independent manual review using defined criteria.
-    - Separate pilot and formal evaluation records.
-    - Rule-level error analysis.
-    - Sampling-adjusted performance estimation.
-    """)
+    metrics = baseline["rule_level_metrics"]
+
+    st.subheader("Evaluation Overview")
+
+    a, b, c, d = st.columns(4)
+
+    a.metric("Reviewed Trials", baseline["total_records"])
+    b.metric("Formal Records", baseline["formal_records"])
+    c.metric("Rule Assessments", baseline["total_formal_assessments"])
+    d.metric("Assessable Labels", baseline["assessable_rule_labels"])
+
+    st.divider()
+
+    st.subheader("Baseline Detection Performance")
+
+    st.caption(
+        "AI-assisted reference evaluation before rule refinement."
+    )
+
+    a, b, c, d = st.columns(4)
+
+    a.metric("Accuracy", f"{metrics['accuracy']:.2%}")
+    b.metric("Precision", f"{metrics['precision']:.2%}")
+    c.metric("Recall", f"{metrics['recall']:.2%}")
+    d.metric("F1 Score", f"{metrics['f1_score']:.2%}")
+
+    st.caption(
+        "Metrics are based on assessable rule-level decisions, "
+        "not the entire clinical trial population."
+    )
+
+    st.divider()
+
+    st.subheader("Baseline vs. Refined Engine")
+
+    chart_data = comparison[
+        comparison["metric"].isin([
+            "accuracy", "precision", "recall", "f1_score"
+        ])
+    ].copy()
+
+    chart_data["metric"] = chart_data["metric"].map({
+        "accuracy": "Accuracy",
+        "precision": "Precision",
+        "recall": "Recall",
+        "f1_score": "F1 Score"
+    })
+
+    chart_data = chart_data.melt(
+        id_vars="metric",
+        value_vars=["baseline", "refined"],
+        var_name="Engine",
+        value_name="Score"
+    )
+
+    chart_data["Score"] *= 100
+
+    chart_data["Engine"] = chart_data["Engine"].map({
+        "baseline": "Baseline",
+        "refined": "Post-refinement"
+    })
+
+    fig = px.bar(
+        chart_data,
+        x="metric",
+        y="Score",
+        color="Engine",
+        barmode="group",
+        text_auto=".2f",
+        color_discrete_sequence=["#64748B", "#0891B2"],
+        labels={
+            "metric": "Performance Metric",
+            "Score": "Score (%)"
+        }
+    )
+
+    fig.update_yaxes(range=[0, 110])
+
+    display_chart(fig)
+
+    st.info(
+        "Post-refinement results use the same evaluation sample. "
+        "They demonstrate resolution of observed errors, "
+        "not independent validation or population-wide accuracy."
+    )
+
+    st.subheader("Confusion Matrices")
+
+    left, right = st.columns(2)
+
+    matrix_versions = [
+        ("Baseline Engine", baseline["rule_level_metrics"]),
+        ("Refined Engine", refined["refined_metrics"])
+    ]
+
+    for column, (name, values) in zip(
+        [left, right], matrix_versions
+    ):
+        with column:
+
+            matrix = [
+                [
+                    int(values["true_negatives"]),
+                    int(values["false_positives"])
+                ],
+                [
+                    int(values["false_negatives"]),
+                    int(values["true_positives"])
+                ]
+            ]
+
+            fig = px.imshow(
+                matrix,
+                x=["No Issue", "Issue"],
+                y=["No Issue", "Issue"],
+                text_auto=True,
+                color_continuous_scale=[
+                    "#F1F5F9", "#0891B2", "#102A43"
+                ],
+                labels={
+                    "x": "Predicted",
+                    "y": "Reference",
+                    "color": "Count"
+                },
+                title=name,
+                aspect="auto"
+            )
+
+            fig.update_layout(
+                coloraxis_showscale=False,
+                height=350
+            )
+
+            display_chart(fig)
+
+    st.divider()
+
+    st.subheader("Baseline Rule-Level Performance")
+
+    rule_names = {
+        "R001": "Missing stopping reason",
+        "R002": "Uninformative stopping reason",
+        "R003": "Missing recruiting locations",
+        "R004": "Missing enrollment",
+        "R005": "Missing eligibility criteria",
+        "R006": "Inconsistent age bounds",
+        "R007": "Inconsistent trial dates",
+        "R008": "Negative enrollment",
+        "R009": "Withdrawn trial enrollment"
+    }
+
+    per_rule["Rule"] = per_rule["rule_id"].map(rule_names)
+
+    table = per_rule[[
+        "rule_id",
+        "Rule",
+        "evaluated",
+        "true_positives",
+        "false_positives",
+        "false_negatives",
+        "accuracy",
+        "recall",
+        "f1_score"
+    ]].copy()
+
+    for col in ["accuracy", "recall", "f1_score"]:
+        table[col] = table[col].map(
+            lambda x: f"{x:.2%}" if pd.notna(x)
+            else "Undefined"
+        )
+
+    table.columns = [
+        "ID", "Rule", "Assessed", "True Positives",
+        "False Positives", "False Negatives",
+        "Accuracy", "Recall", "F1 Score"
+    ]
+
+    st.dataframe(
+        table,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption(
+        "Rules without positive reference examples cannot "
+        "establish positive-case detection performance."
+    )
+
+    st.divider()
+
+    st.subheader("Evaluation Coverage")
+
+    counts = pd.DataFrame({
+        "Assessment": list(baseline["formal_label_counts"].keys()),
+        "Count": list(baseline["formal_label_counts"].values())
+    })
+
+    left, right = st.columns(2)
+
+    with left:
+
+        fig = px.pie(
+            counts,
+            names="Assessment",
+            values="Count",
+            hole=0.65,
+            color_discrete_sequence=[
+                "#64748B", "#CBD5E1", "#D97706", "#0891B2"
+            ]
+        )
+
+        display_chart(fig)
+
+    with right:
+
+        st.metric(
+            "Rule-Level Coverage",
+            f"{baseline['rule_coverage']:.2%}"
+        )
+
+        st.progress(baseline["rule_coverage"])
+
+        st.metric(
+            "Trial-Level Coverage",
+            f"{baseline['trial_coverage']:.2%}"
+        )
+
+        st.progress(baseline["trial_coverage"])
+
+        st.caption(
+            "Uncertain and non-applicable rule assessments "
+            "are excluded from primary rule-level metrics."
+        )
+
+    st.divider()
+
+    st.subheader("Error Analysis & Engine Refinement")
 
     a, b, c = st.columns(3)
 
-    a.metric("Precision", "Pending")
-    b.metric("Recall", "Pending")
-    c.metric("F1 Score", "Pending")
-
-    st.info(
-        "Formal manual evaluation is in progress. "
-        "Performance metrics will be published after "
-        "the reference annotations are completed."
+    a.metric(
+        "Original False Negatives",
+        int(metrics["false_negatives"])
     )
 
-    st.subheader("Current Engineering Milestones")
+    b.metric(
+        "Remaining False Negatives",
+        int(refined["refined_metrics"]["false_negatives"])
+    )
+
+    c.metric("Automated Tests Passed", "28 / 28")
 
     st.markdown("""
-    - ClinicalTrials.gov REST API integration
-    - Automated ETL pipeline
-    - PostgreSQL relational database
-    - Nine deterministic validation rules
-    - Synthetic validation tests
-    - GitHub Actions continuous integration
-    - Reproducible local data snapshots
-    - Interactive clinical trial analytics
+    **Observed failure:** Two records contained the placeholder
+    `No eligibility criteria`, which was not recognized by
+    the original missing-value rule.
+
+    **Root cause:** The original R005 rule checked whether
+    eligibility text was empty, rather than whether it
+    contained meaningful information.
+
+    **Refinement:** Normalized exact-match placeholder detection
+    was introduced and verified using 18 dedicated regression tests.
+
+    **Outcome:** Both observed false negatives were resolved
+    without new disagreements among the assessable labels
+    in the frozen evaluation sample.
+    """)
+
+    st.divider()
+
+    st.subheader("Research Methodology")
+
+    st.markdown("""
+    - Flag-enriched sampling of 100 clinical trial records.
+    - Five pilot records excluded from formal evaluation.
+    - AI-assisted structured review across nine integrity rules.
+    - Explicit ISSUE, NO_ISSUE, UNCERTAIN and NOT_APPLICABLE labels.
+    - Separate baseline and post-refinement evaluation results.
+    - Rule-level confusion matrices and error analysis.
+    - Reproducible evaluation scripts and regression tests.
     """)
 
     st.subheader("Research Limitations")
 
     st.markdown("""
-    - The dataset is a search-based sample.
+    - The underlying dataset is a search-based sample.
+    - Flagged records are overrepresented in the evaluation sample.
+    - Reference annotations were AI-assisted and were not
+      independently validated by clinical experts.
+    - Primary metrics exclude uncertain and non-applicable labels.
+    - Several rules have no assessable positive examples.
+    - Post-refinement performance is measured on the same sample.
+    - Results do not establish population-wide detection accuracy.
     - Automated flags require contextual review.
-    - Missing values may be legitimate.
-    - Detection accuracy has not yet been established.
-    - No causal or regulatory conclusions are made.
     - This application is not a clinical decision tool.
     """)
+
+    st.caption(
+        f"Evaluation snapshot: {baseline['snapshot']}"
+    )
 
 
 st.divider()

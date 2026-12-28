@@ -1,0 +1,205 @@
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="1200" height="660" viewBox="0 0 1200 660">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8"
+              refX="7" refY="4" orient="auto">
+        <path d="M0 0 L8 4 L0 8 Z" fill="#087E99"/>
+      </marker>
+    </defs>
+
+    <rect width="1200" height="660" rx="16" fill="#F0F7FA"/>
+    <g font-family="Arial, Helvetica, sans-serif">
+
+    <text x="35" y="38" font-size="14"
+          letter-spacing="3" fill="#087E99">
+          SYSTEM ARCHITECTURE
+    </text>
+
+    <text x="35" y="75" font-size="28"
+          font-weight="bold" fill="#102A43">
+          From Registry Data to Research Intelligence
+    </text>
+
+
+        <path d="M600 182 V210" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M600 282 V298 H210 V320" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M600 282 V320" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M600 282 V298 H990 V320" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M210 392 V420" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M600 392 V420" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M990 392 V420" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M210 492 V510 H390 V530" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M600 492 V510 H390 V530" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M990 492 V510 H390 V530" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <path d="M210 492 V510 H810 V530" fill="none" stroke="#087E99"
+              stroke-width="1.7" opacity=".75"
+              marker-end="url(#arrow)"/>
+
+
+        <rect x="420" y="110" width="360" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="420" y="122" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="600.0" y="139"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">ClinicalTrials.gov API</text>
+        <text x="600.0" y="161"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">REST API / Clinical registry data</text>
+
+
+        <rect x="420" y="210" width="360" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="420" y="222" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="600.0" y="239"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">Data Engineering Pipeline</text>
+        <text x="600.0" y="261"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Extraction / Cleaning / Deduplication</text>
+
+
+        <rect x="50" y="320" width="320" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="50" y="332" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="210.0" y="349"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">PostgreSQL</text>
+        <text x="210.0" y="371"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Normalized relational database</text>
+
+
+        <rect x="440" y="320" width="320" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="440" y="332" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="600.0" y="349"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">Integrity Engine</text>
+        <text x="600.0" y="371"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Nine deterministic validation rules</text>
+
+
+        <rect x="830" y="320" width="320" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="830" y="332" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="990.0" y="349"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">Eligibility NLP</text>
+        <text x="990.0" y="371"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Structured and textual age analysis</text>
+
+
+        <rect x="50" y="420" width="320" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="50" y="432" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="210.0" y="449"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">Public Data Exports</text>
+        <text x="210.0" y="471"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Sanitized analytical snapshots</text>
+
+
+        <rect x="440" y="420" width="320" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="440" y="432" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="600.0" y="449"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">Research Evaluation</text>
+        <text x="600.0" y="471"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Annotation / Metrics / Error analysis</text>
+
+
+        <rect x="830" y="420" width="320" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="830" y="432" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="990.0" y="449"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">NLP Findings</text>
+        <text x="990.0" y="471"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Potential eligibility discrepancies</text>
+
+
+        <rect x="210" y="530" width="360" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="210" y="542" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="390.0" y="559"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">Streamlit Application</text>
+        <text x="390.0" y="581"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Seven interactive research workspaces</text>
+
+
+        <rect x="630" y="530" width="360" height="72"
+              rx="9" fill="#FFFFFF" stroke="#C7DDE6"/>
+        <rect x="630" y="542" width="4" height="48"
+              rx="2" fill="#087E99"/>
+        <text x="810.0" y="559"
+              text-anchor="middle" font-size="17"
+              font-weight="bold" fill="#102A43">Tableau Dashboard</text>
+        <text x="810.0" y="581"
+              text-anchor="middle" font-size="13"
+              fill="#526D82">Global clinical trial intelligence</text>
+
+
+    <text x="600" y="636" text-anchor="middle"
+          font-size="12" letter-spacing="2" fill="#526D82">
+          TRIAL LENS AI / RESEARCH PROTOTYPE / V1.0
+    </text>
+    </g></svg>
+

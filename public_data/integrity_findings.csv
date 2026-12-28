@@ -52,3 +52,5 @@ finding_id,nct_id,rule_id,category,field,severity,description
 104,NCT00021944,R004,Completeness,enrollment,Review,Enrollment information is missing.
 105,NCT00998686,R001,Completeness,why_stopped,Review,Stopped or suspended trial has no reported reason.
 106,NCT01251497,R004,Completeness,enrollment,Review,Enrollment information is missing.
+107,NCT00021918,R005,Completeness,eligibility_criteria,Review,"Eligibility criteria are missing, empty, or contain placeholder text."
+108,NCT00021944,R005,Completeness,eligibility_criteria,Review,"Eligibility criteria are missing, empty, or contain placeholder text."

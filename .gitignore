@@ -239,3 +239,6 @@ tempCodeRunnerFile.py
 
 # macOS system files
 .DS_Store
+
+# Local backup files
+*.bak

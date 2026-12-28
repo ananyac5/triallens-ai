@@ -1,0 +1,62 @@
+{
+    "snapshot": "20261226T162224706030Z",
+    "total_records": 100,
+    "formal_records": 95,
+    "pilot_records": 5,
+    "total_formal_assessments": 855,
+    "assessable_rule_labels": 439,
+    "rule_coverage": 0.5134502923976608,
+    "trial_coverage": 0.7578947368421053,
+    "formal_label_counts": {
+        "NO_ISSUE": 386,
+        "NOT_APPLICABLE": 318,
+        "UNCERTAIN": 98,
+        "ISSUE": 53
+    },
+    "rule_level_metrics": {
+        "evaluated": 439,
+        "true_positives": 51.0,
+        "true_negatives": 386.0,
+        "false_positives": 0.0,
+        "false_negatives": 2.0,
+        "accuracy": 0.9954441913439636,
+        "precision": 1.0,
+        "recall": 0.9622641509433962,
+        "f1_score": 0.9807692307692307,
+        "specificity": 1.0
+    },
+    "trial_level_metrics": {
+        "evaluated": 72,
+        "true_positives": 51.0,
+        "true_negatives": 21.0,
+        "false_positives": 0.0,
+        "false_negatives": 0.0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0
+    },
+    "exploratory_weighted_trial_metrics": {
+        "evaluated": 72,
+        "true_positives": 53.0,
+        "true_negatives": 1405.5681818181822,
+        "false_positives": 0.0,
+        "false_negatives": 0.0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0
+    },
+    "rule_disagreements": 2,
+    "excluded_predicted_flags": 0,
+    "limitations": [
+        "AI-assisted reference annotations",
+        "No independent expert validation",
+        "Flag-enriched evaluation sample",
+        "Uncertain and non-applicable rule labels excluded",
+        "Weighted estimates conditional on assessable records",
+        "No population-wide performance guarantee"
+    ]
+}
